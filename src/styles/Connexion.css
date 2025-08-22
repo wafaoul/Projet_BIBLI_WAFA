@@ -1,0 +1,71 @@
+/* Arrière-plan général */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #d4d4d6 0%, #d4d4d6 100%);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Carte du formulaire */
+.login-card {
+  width: 500px; /* plus large */
+  padding: 40px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+/* Animation d'apparition */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.login-card h2 {
+  margin-bottom: 1.5rem;
+  color: #2c3e50;
+  font-weight: 700;
+  font-size: 1.8rem;
+}
+
+/* Champs */
+.field label {
+  display: block;
+  margin-bottom: 0.5rem;
+  text-align: left;
+  font-weight: 500;
+  color: #333;
+}
+
+.p-inputtext, .p-password input {
+  width: 100% !important;
+  padding: 12px !important;
+  border-radius: 10px !important;
+}
+
+/* Bouton */
+.p-button {
+  margin-top: 1.5rem;
+  padding: 12px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 10px;
+  background: #f8f8f8;
+  border: none;
+  transition: 0.3s;
+}
+
+.p-button:hover {
+  background: #1a5ed9;
+  transform: translateY(-2px);
+}

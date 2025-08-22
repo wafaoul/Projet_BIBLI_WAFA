@@ -1,0 +1,39 @@
+.grid {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.col-6 {
+    width: 50%;
+}
+
+.md\:col-3 {
+    width: 25%;
+}
+
+.mt-2 {
+    margin-top: 2rem;
+}
+
+#footer {
+    background-color: #f8f8f8; /* Par exemple */
+    padding: 1rem;
+}
+
+.footer-title {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    margin-bottom: 0.5rem;
+}
+
+.text-center {
+    text-align: center;
+};
