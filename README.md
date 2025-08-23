@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
@@ -68,7 +69,14 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 
 ### `npm run build` fails to minify
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
-=======
+# This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
 # BIBLI_WAFA
->>>>>>> 1cf6c8d32284324f0304a7cd7d740ed0df7f89a2
+
+C'est un site pour emprunt des livres.
+Ce n'est pas encore fini.
+Il y'a des choses à faire côté administrateurs et utilisateurs .
+II y'a des simulations des boutons pour des validation comme créer un compte sachant qu'on doit avoir un back-end pour pouvoir sauvegarder et faire des requêtes .
+En gros c'est l'objectif du site emprunter des livres .
+
+Merci beaucoup de votre compréhension

@@ -4,7 +4,7 @@ import "../../styles/Contact.css";
 export default function RegisterForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-
+// Formulaire pour créer son compte
   const [userInfo, setUserInfo] = useState({
     nom: "",
     prenom: "",

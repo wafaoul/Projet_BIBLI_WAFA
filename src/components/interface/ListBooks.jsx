@@ -4,7 +4,7 @@ import { Dialog } from 'primereact/dialog';
 import { Tag } from 'primereact/tag';
 import { Rating } from 'primereact/rating';
 import { InputText } from 'primereact/inputtext';
-import { useNavigate } from 'react-router-dom'; // <--- import
+import { useNavigate } from 'react-router-dom';
 
 const livresExemple = [  // Images des livres , titres et Auteurs qui sont mis dans un tableau.
     { id: 1, titre: "Le Petit Prince", auteur: "Antoine ", image: "/images/bk13.png", dispo: "DISPONIBLE", rating: 5 }, 
