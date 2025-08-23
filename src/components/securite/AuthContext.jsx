@@ -1,3 +1,5 @@
+//Page  crée pour une simulation d'authentification en l'absence du back end .
+
 import React, { createContext, useState, useContext } from "react";
 
 // Création du contexte

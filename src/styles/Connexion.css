@@ -4,7 +4,7 @@
   justify-content: center;
   align-items: center;
   height: 100vh;
-  background: linear-gradient(135deg, #d4d4d6 0%, #d4d4d6 100%);
+  background: linear-gradient(135deg, #555 0%, #d4d4d6 100%);
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
@@ -38,7 +38,6 @@
   font-size: 1.8rem;
 }
 
-/* Champs */
 .field label {
   display: block;
   margin-bottom: 0.5rem;

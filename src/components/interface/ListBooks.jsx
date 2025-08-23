@@ -4,39 +4,40 @@ import { Dialog } from 'primereact/dialog';
 import { Tag } from 'primereact/tag';
 import { Rating } from 'primereact/rating';
 import { InputText } from 'primereact/inputtext';
+import { useNavigate } from 'react-router-dom'; // <--- import
 
-const livresExemple = [
-    { id: 1, titre: "Le Petit Prince", auteur: "Antoine ", image: "/images/bk13.png", dispo: "DISPONIBLE", rating: 5 },
-    { id: 2, titre: "Les Misérables", auteur: "Victor Hugo", image: "/images/bk14.png", dispo: "DISPONIBLE", rating: 4 },
-    { id: 3, titre: "L'Étranger", auteur: "Albert Camus", image: "/images/bk15.png", dispo: "INDISPONIBLE", rating: 3 },
-    { id: 4, titre: "1984", auteur: "George Orwell", image: "/images/bk16.jpeg", dispo: "DISPONIBLE", rating: 5 },
-    { id: 5, titre: "Le Seigneur des Anneaux", auteur: "J.R.R. ", image: "/images/bk17.jpeg", dispo: "DISPONIBLE", rating: 4 },
-    { id: 6, titre: "Harry Potter", auteur: "J.K. Rowling", image: "/images/bk18.jpeg", dispo: "INDISPONIBLE", rating: 5 },
-    { id: 7, titre: "Crime et Châtiment", auteur: "Fiodor", image: "/images/bk19.jpeg", dispo: "DISPONIBLE", rating: 4 },
-    { id: 8, titre: "Le Comte ", auteur: "Alexandre Dumas", image: "/images/bk20.jpeg", dispo: "DISPONIBLE", rating: 5 },
-    { id: 9, titre: "Madame Bovary", auteur: "Gustave Flaubert", image: "/images/bk21.jpeg", dispo: "DISPONIBLE", rating: 4 },
-    { id: 10, titre: "Don Quichotte", auteur: "Miguel de Cervantes", image: "/images/bk22.jpeg", dispo: "INDISPONIBLE", rating: 5 },
-    { id: 11, titre: "Les Fleurs du Mal", auteur: "Charles Baudelaire", image: "/images/bk23.jpeg", dispo: "DISPONIBLE", rating: 4 },
-    { id: 12, titre: "La Peste", auteur: "Albert Camus", image: "/images/bk24.jpeg", dispo: "DISPONIBLE", rating: 4 },
-    { id: 13, titre: "Germinal", auteur: "Émile Zola", image: "/images/bk25.jpeg", dispo: "INDISPONIBLE", rating: 4 },
-    { id: 14, titre: "Le Rouge et le Noir", auteur: "Stendhal", image: "/images/bk26.jpeg", dispo: "DISPONIBLE", rating: 5 },
-    { id: 15, titre: "Les Trois Mousquetaires", auteur: "Alexandre Dumas", image: "/images/bk27.jpeg", dispo: "DISPONIBLE", rating: 4 },
+const livresExemple = [  // Images des livres , titres et Auteurs qui sont mis dans un tableau.
+    { id: 1, titre: "Le Petit Prince", auteur: "Antoine ", image: "/images/bk13.png", dispo: "DISPONIBLE", rating: 5 }, 
+    { id: 2, titre: "Les Misérables", auteur: "Victor Hugo", image: "/images/bk14.png", dispo: "DISPONIBLE", rating: 4 }, 
+    { id: 3, titre: "L'Étranger", auteur: "Albert Camus", image: "/images/bk15.png", dispo: "INDISPONIBLE", rating: 3 }, 
+    { id: 4, titre: "1984", auteur: "George Orwell", image: "/images/bk16.jpeg", dispo: "DISPONIBLE", rating: 5 }, 
+    { id: 5, titre: "Le Seigneur des Anneaux", auteur: "J.R.R. ", image: "/images/bk17.jpeg", dispo: "DISPONIBLE", rating: 4 }, 
+    { id: 6, titre: "Harry Potter", auteur: "J.K. Rowling", image: "/images/bk18.jpeg", dispo: "INDISPONIBLE", rating: 5 }, 
+    { id: 7, titre: "Crime et Châtiment", auteur: "Fiodor", image: "/images/bk19.jpeg", dispo: "DISPONIBLE", rating: 4 }, 
+    { id: 8, titre: "Le Comte ", auteur: "Alexandre Dumas", image: "/images/bk20.jpeg", dispo: "DISPONIBLE", rating: 5 }, 
+    { id: 9, titre: "Madame Bovary", auteur: "Gustave Flaubert", image: "/images/bk21.jpeg", dispo: "DISPONIBLE", rating: 4 }, 
+    { id: 10, titre: "Don Quichotte", auteur: "Miguel de Cervantes", image: "/images/bk22.jpeg", dispo: "INDISPONIBLE", rating: 5 }, 
+    { id: 11, titre: "Les Fleurs du Mal", auteur: "Charles Baudelaire", image: "/images/bk23.jpeg", dispo: "DISPONIBLE", rating: 4 }, 
+    { id: 12, titre: "La Peste", auteur: "Albert Camus", image: "/images/bk24.jpeg", dispo: "DISPONIBLE", rating: 4 }, 
+    { id: 13, titre: "Germinal", auteur: "Émile Zola", image: "/images/bk25.jpeg", dispo: "INDISPONIBLE", rating: 4 }, 
+    { id: 14, titre: "Le Rouge et le Noir", auteur: "Stendhal", image: "/images/bk26.jpeg", dispo: "DISPONIBLE", rating: 5 }, 
+    { id: 15, titre: "Les Trois Mousquetaires", auteur: "Alexandre Dumas", image: "/images/bk27.jpeg", dispo: "DISPONIBLE", rating: 4 }, 
     { id: 16, titre: "Anna Karénine", auteur: "Léon Tolstoï", image: "/images/bk28.jpeg", dispo: "DISPONIBLE", rating: 5 },
-    { id: 17, titre: "Orgueil et Préjugés", auteur: "Jane Austen", image: "/images/bk29.jpeg", dispo: "DISPONIBLE", rating: 5 },
-    { id: 18, titre: "Moby Dick", auteur: "Herman Melville", image: "/images/bk30.jpeg", dispo: "INDISPONIBLE", rating: 4 },
-    { id: 19, titre: "Le Vieil Homme et la Mer", auteur: "Ernest Hemingway", image: "/images/bk31.jpeg", dispo: "DISPONIBLE", rating: 5 },
-    { id: 20, titre: "Faust", auteur: "Johann Wolfgang ", image: "/images/bk32.jpeg", dispo: "DISPONIBLE", rating: 4 },
-    { id: 21, titre: "Le Journal d’Anne Frank", auteur: "Anne Frank", image: "/images/bk33.jpeg", dispo: "DISPONIBLE", rating: 5 },
+    { id: 17, titre: "Orgueil et Préjugés", auteur: "Jane Austen", image: "/images/bk29.jpeg", dispo: "DISPONIBLE", rating: 5 }, 
+    { id: 18, titre: "Moby Dick", auteur: "Herman Melville", image: "/images/bk30.jpeg", dispo: "INDISPONIBLE", rating: 4 }, 
+    { id: 19, titre: "Le Vieil Homme et la Mer", auteur: "Ernest Hemingway", image: "/images/bk31.jpeg", dispo: "DISPONIBLE", rating: 5 }, 
+    { id: 20, titre: "Faust", auteur: "Johann Wolfgang ", image: "/images/bk32.jpeg", dispo: "DISPONIBLE", rating: 4 }, 
+    { id: 21, titre: "Le Journal d’Anne Frank", auteur: "Anne Frank", image: "/images/bk33.jpeg", dispo: "DISPONIBLE", rating: 5 }, 
     { id: 22, titre: "Les Raisins de la Colère", auteur: "John Steinbeck", image: "/images/bk34.jpeg", dispo: "INDISPONIBLE", rating: 4 },
-    { id: 23, titre: "La Métamorphose", auteur: "Franz Kafka", image: "/images/bk35.jpeg", dispo: "DISPONIBLE", rating: 5 },
-    { id: 24, titre: "Ulysse", auteur: "James Joyce", image: "/images/bk36.jpeg", dispo: "DISPONIBLE", rating: 3 },
-    { id: 25, titre: "La Divine Comédie", auteur: "Dante Alighieri", image: "/images/bk37.png", dispo: "DISPONIBLE", rating: 5 },
-    { id: 26, titre: "Le Paradis Perdu", auteur: "John Milton", image: "/images/bk38.png", dispo: "DISPONIBLE", rating: 4 },
-    { id: 27, titre: "Le Paradis ", auteur: "John Milton", image: "/images/bk39.png", dispo: "DISPONIBLE", rating: 4 },
-    { id: 28, titre: "Perdu dans la vie", auteur: "John Milton", image: "/images/bk40.png", dispo: "DISPONIBLE", rating: 4 },
-];
+    { id: 23, titre: "La Métamorphose", auteur: "Franz Kafka", image: "/images/bk35.jpeg", dispo: "DISPONIBLE", rating: 5 }, 
+    { id: 24, titre: "Ulysse", auteur: "James Joyce", image: "/images/bk36.jpeg", dispo: "DISPONIBLE", rating: 3 }, 
+    { id: 25, titre: "La Divine Comédie", auteur: "Dante Alighieri", image: "/images/bk37.png", dispo: "DISPONIBLE", rating: 5 }, 
+    { id: 26, titre: "Le Paradis Perdu", auteur: "John Milton", image: "/images/bk38.png", dispo: "DISPONIBLE", rating: 4 }, 
+    { id: 27, titre: "Le Paradis ", auteur: "John Milton", image: "/images/bk39.png", dispo: "DISPONIBLE", rating: 4 }, 
+    { id: 28, titre: "Perdu dans la vie", auteur: "John Milton", image: "/images/bk40.png", dispo: "DISPONIBLE", rating: 4 }, ]; 
 
 export default function ListeLivres() {
+    const navigate = useNavigate(); 
     const [livres, setLivres] = useState([]);
     const [search, setSearch] = useState('');
     const [panier, setPanier] = useState([]);
@@ -79,23 +80,32 @@ export default function ListeLivres() {
         )
         .sort((a, b) => a.titre.localeCompare(b.titre));
 
-   const panierHeader = (
-    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
-        <h3 style={{ margin: 0, fontWeight: 'bold', color: '#333' }}>Mon Panier ({panier.length}/3)</h3>
-        <Button 
-            icon="pi pi-times" 
-            className="p-button-text p-button-danger" 
-            onClick={() => setPanierVisible(false)} 
-            style={{ fontSize: '1.2rem' }}
-        />
-    </div>
-);
-
+    const panierHeader = (
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
+            <h3 style={{ margin: 0, fontWeight: 'bold', color: '#333' }}>Mon Panier ({panier.length}/3)</h3>
+            <Button 
+                icon="pi pi-times" 
+                className="p-button-text p-button-danger" 
+                onClick={() => setPanierVisible(false)} 
+                style={{ fontSize: '1.2rem' }}
+            />
+        </div>
+    );
 
     return (
         <div>
-            {/* Barre supérieure avec recherche et icône panier */}
+            {/* Barre supérieure avec bouton retour*/}
             <div className="flex justify-content-between align-items-center mb-5">
+                {/* Bouton retour  dans la pge qu'on etait*/}
+                <Button
+                    icon="pi pi-arrow-left"
+                    className="p-button-rounded p-button-secondary"
+                    onClick={() => navigate(-1)} // <--- revenir à la page précédente
+                    tooltip="Retour"
+                    tooltipOptions={{ position: 'bottom' }}
+                />
+
+                {/* Barre de recherche */}
                 <div className="p-inputgroup w-6">
                     <InputText
                         value={search}
@@ -103,6 +113,8 @@ export default function ListeLivres() {
                         placeholder="Rechercher un livre par titre ou auteur ..."
                     />
                 </div>
+
+                {/* Panier */}
                 <Button
                     icon="pi pi-shopping-cart"
                     label={`${panier.length}`}
@@ -121,7 +133,6 @@ export default function ListeLivres() {
                                 className="p-4 border-1 surface-border surface-card border-round shadow-2 flex flex-column justify-content-between"
                                 style={{ minHeight: "450px" }}
                             >
-                                {/* Image + infos */}
                                 <div className="flex flex-column align-items-center gap-3">
                                     <img
                                         src={livre.image}
@@ -134,7 +145,6 @@ export default function ListeLivres() {
                                     <Rating value={livre.rating} readOnly cancel={false} />
                                 </div>
 
-                                {/* Bouton + tag dispo en bas */}
                                 <div className="flex flex-column gap-2 mt-2">
                                     <Button
                                         icon="pi pi-bookmark"

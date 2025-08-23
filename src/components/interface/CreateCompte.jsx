@@ -1,10 +1,6 @@
 import React, { useState } from "react";
 import "../../styles/Contact.css";
 
-// Puisque pour le moment on ne  utilise pas de back,
-// il n'ya plus ni de securité ni de  hashage de mot de passe ,
-// et normalent le hashage on le met dans le back-end.
-// La verfication est juste sur confirmer que c'est le même mot de passe et respecter les caractere du mot de passe .
 export default function RegisterForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -22,22 +18,18 @@ export default function RegisterForm() {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setUserInfo({
-      ...userInfo,
-      [name]: value,
-    });
+    setUserInfo({ ...userInfo, [name]: value });
     setError("");
     setSuccess("");
   };
 
-  // Vérification des règles du mot de passe
   const validatePassword = (password) => {
     const regex =
       /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
     return regex.test(password);
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
 
     if (userInfo.password !== userInfo.confirmPassword) {
@@ -63,43 +55,65 @@ export default function RegisterForm() {
   };
 
   return (
-    <div className="form-container">
-      <form onSubmit={handleSubmit}>
-        <div>
-          <h3>Créer un compte</h3>
-        </div>
-        <div>
-          <input
-            type="text"
-            name="nom"
-            placeholder="Nom"
-            value={userInfo.nom}
-            onChange={handleChange}
-            required
-          />
-        </div>
-        <div>
-          <input
-            type="text"
-            name="prenom"
-            placeholder="Prénom"
-            value={userInfo.prenom}
-            onChange={handleChange}
-            required
-          />
-        </div>
-        <div>
-          <input
-            type="email"
-            name="email"
-            placeholder="Email : sarah12@gmail.com"
-            value={userInfo.email}
-            onChange={handleChange}
-            required
-          />
-        </div>
+    <div
+      style={{
+        minHeight: "100vh",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        backgroundColor: "#555", 
+        padding: "2rem",
+      }}
+    >
+      <form
+        onSubmit={handleSubmit}
+        style={{
+          backgroundColor: "white",
+          padding: "2rem",
+          borderRadius: "15px",
+          boxShadow: "0 10px 25px rgba(0,0,0,0.3)",
+          width: "100%",
+          maxWidth: "500px",
+        }}
+      >
+        <h3
+          style={{
+            textAlign: "center",
+            marginBottom: "1.5rem",
+            color: "#1D4ED8",
+          }}
+        >
+          Créer un compte
+        </h3>
 
-        {/* Mot de passe */}
+        <input
+          type="text"
+          name="nom"
+          placeholder="Nom"
+          value={userInfo.nom}
+          onChange={handleChange}
+          required
+          style={inputStyle}
+        />
+        <input
+          type="text"
+          name="prenom"
+          placeholder="Prénom"
+          value={userInfo.prenom}
+          onChange={handleChange}
+          required
+          style={inputStyle}
+        />
+        <input
+          type="email"
+          name="email"
+          placeholder="Email : sarah12@gmail.com"
+          value={userInfo.email}
+          onChange={handleChange}
+          required
+          style={inputStyle}
+        />
+
         <div style={{ position: "relative" }}>
           <input
             type={showPassword ? "text" : "password"}
@@ -108,7 +122,7 @@ export default function RegisterForm() {
             value={userInfo.password}
             onChange={handleChange}
             required
-            style={{ width: "100%", paddingRight: "35px" }}
+            style={{ ...inputStyle, paddingRight: "35px" }}
           />
           <span
             onClick={() => setShowPassword(!showPassword)}
@@ -124,7 +138,6 @@ export default function RegisterForm() {
           </span>
         </div>
 
-        {/* Confirmation mot de passe */}
         <div style={{ position: "relative" }}>
           <input
             type={showConfirmPassword ? "text" : "password"}
@@ -133,7 +146,7 @@ export default function RegisterForm() {
             value={userInfo.confirmPassword}
             onChange={handleChange}
             required
-            style={{ width: "100%", paddingRight: "35px" }}
+            style={{ ...inputStyle, paddingRight: "35px" }}
           />
           <span
             onClick={() => setShowConfirmPassword(!showConfirmPassword)}
@@ -149,13 +162,39 @@ export default function RegisterForm() {
           </span>
         </div>
 
-        {error && <p style={{ color: "red" }}>{error}</p>}
-        {success && <p style={{ color: "green" }}>{success}</p>}
+        {error && <p style={{ color: "red", textAlign: "center" }}>{error}</p>}
+        {success && <p style={{ color: "green", textAlign: "center" }}>{success}</p>}
 
         <div>
-          <button type="submit">Créer un compte</button>
+          <button type="submit" style={buttonStyle}>
+            Créer un compte
+          </button>
         </div>
       </form>
     </div>
   );
 }
+
+const inputStyle = {
+  width: "100%",
+  padding: "0.75rem",
+  marginBottom: "1rem",
+  borderRadius: "10px",
+  border: "1px solid #CBD5E1",
+  fontSize: "1rem",
+  outline: "none",
+  boxSizing: "border-box",
+};
+
+const buttonStyle = {
+  width: "100%",
+  padding: "0.75rem",
+  backgroundColor: "#1D4ED8",
+  color: "white",
+  fontWeight: "bold",
+  border: "none",
+  borderRadius: "10px",
+  marginTop: "1rem",
+  cursor: "pointer",
+  transition: "0.3s",
+};

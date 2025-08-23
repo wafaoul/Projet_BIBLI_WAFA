@@ -95,7 +95,7 @@ export default function CarouselBibliotheque() {
       >
         <div style={{ flex: 4 }}>
           <img
-            src="/images/bk39.png"
+            src="/images/bk39.png" // Premier card affiché dans la pge d'acceuil.
             alt="Bibliothèque"
             style={{ width: "100%", height: "auto", maxHeight: "400px", objectFit: "contain", display: "block" }}
           />
@@ -119,7 +119,7 @@ export default function CarouselBibliotheque() {
       </div>
 
       {/* Carousel */}
-      <div className="carousel-demo" style={{ padding: "2rem" }}>
+      <div className="carousel-demo" style={{ padding: "2rem" }}> 
         <Carousel
           value={carouselItems}
           numVisible={3}
@@ -127,7 +127,7 @@ export default function CarouselBibliotheque() {
           responsiveOptions={responsiveOptions}
           circular
           autoplayInterval={3000}
-          itemTemplate={(item) => item} // on passe déjà des éléments complets
+          itemTemplate={(item) => item} 
         />
       </div>
 
